@@ -30,6 +30,55 @@ h1,h2,h3,p{margin-top:0}h1,h2{font-family:'Playfair Display',serif;letter-spacin
 .deck-ui{position:absolute;z-index:20;left:0;right:0;bottom:0;padding:15px clamp(16px,3vw,42px) 18px;display:flex;align-items:center;justify-content:space-between;gap:18px;background:linear-gradient(0deg,#100504f2,#100504a8 75%,transparent);opacity:0;pointer-events:none;transition:opacity .35s}.deck.started .deck-ui{opacity:1;pointer-events:auto}.ui-left,.ui-right{display:flex;align-items:center;gap:10px}.ui-label{font-size:10px;letter-spacing:.13em;color:#f5d6aa;white-space:nowrap}.ui-btn{border:1px solid #ffdf9d55;background:#ffffff0d;color:#fff0cf;border-radius:50%;width:40px;height:40px;font-size:17px;transition:.25s}.ui-btn:hover{background:#ffd06b;color:#48120c;transform:translateY(-2px)}.ui-btn:disabled{opacity:.25;cursor:not-allowed;transform:none}.counter{font-variant-numeric:tabular-nums;color:var(--gold);font-size:12px;min-width:55px;text-align:center}.progress{position:absolute;left:0;right:0;bottom:0;height:3px;background:#ffffff20}.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--orange));transition:width .5s}
 .reveal{opacity:0;transform:translateY(24px);filter:blur(4px)}.active .reveal{animation:reveal .8s cubic-bezier(.2,.7,.2,1) forwards}.active .reveal.d1{animation-delay:.16s}.active .reveal.d2{animation-delay:.34s}.active .reveal.d3{animation-delay:.52s}.active .reveal.d4{animation-delay:.7s}.active .reveal.d5{animation-delay:.88s}.type{display:inline-block;overflow:hidden;white-space:nowrap;max-width:0;border-right:2px solid var(--gold);animation:typing 2.5s steps(34,end) .7s forwards,caret .75s step-end infinite}
 @keyframes reveal{to{opacity:1;transform:translateY(0);filter:blur(0)}}@keyframes typing{to{max-width:100%}}@keyframes caret{50%{border-color:transparent}}@keyframes orbit{to{transform:rotate(360deg)}}@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.055)}}@keyframes buttonPulse{0%,100%{box-shadow:0 0 0 7px #ffc85b19,0 12px 35px #13050370}50%{box-shadow:0 0 0 13px #ffc85b0c,0 12px 45px #13050390}}@keyframes filmRun{to{transform:translateX(-50%)}}@keyframes type{to{width:100%}}
+
+/* --- Motion design: culture reel + illustrated journey --- */
+.culture-slide{background:radial-gradient(ellipse at 50% 42%,#742317 0,#2a0a08 72%)}
+.culture-inner{width:min(1320px,100%)}
+.culture-stage{display:grid;grid-template-columns:minmax(190px,.78fr) minmax(340px,1.65fr) minmax(190px,.78fr);align-items:center;gap:clamp(14px,2.2vw,30px);margin-top:clamp(22px,4vh,42px)}
+.reel-note{position:relative;padding:22px 20px;border-top:1px solid #ffd47c88;border-bottom:1px solid #ffd47c55;background:linear-gradient(120deg,#ffd06b0c,transparent);min-height:190px;animation:noteFloat 5s ease-in-out infinite}
+.note-right{animation-delay:1.2s;text-align:right}
+.note-kicker,.stop-number{font-size:10px;letter-spacing:.18em;color:var(--gold);font-weight:800}
+.reel-note h3{font-size:clamp(22px,2vw,29px);font-style:italic;color:#ffe0a2;margin:14px 0 10px}
+.reel-note p{font-size:clamp(12px,1vw,14px);line-height:1.8;color:#f3d8bb}
+.culture-film{position:relative;overflow:hidden;padding:25px 0;background:linear-gradient(180deg,#0b0504,#27100b 48%,#0b0504);border-top:10px solid #d49a42;border-bottom:10px solid #d49a42;box-shadow:0 24px 65px #080201a8,0 0 35px #ffb84b20;transform:perspective(900px) rotateX(2deg)}
+.film-sprockets{position:absolute;z-index:2;left:0;right:0;top:-8px;height:15px;background:radial-gradient(ellipse 7px 6px at 12px 7px,#f7d38c 60%,transparent 65%) 0 0/34px 15px repeat-x}
+.film-sprockets.bottom{top:auto;bottom:-8px}
+.culture-track{display:flex;width:max-content;gap:14px;padding:0 16px;animation:cultureRoll 25s linear infinite}
+.culture-film:hover .culture-track{animation-play-state:paused}
+.culture-frame{position:relative;width:clamp(210px,25vw,300px);height:clamp(150px,18vw,205px);flex:none;margin:0;border:5px solid #e7bd6b;background:#32130c;overflow:hidden}
+.culture-frame img{width:100%;height:100%;display:block;object-fit:cover;filter:saturate(.9) contrast(1.05);animation:filmImage 12s ease-in-out infinite alternate}
+.culture-frame figcaption{position:absolute;left:9px;right:9px;bottom:8px;padding:7px 9px;background:#1b0909c9;color:#fff0c8;font-size:10px;letter-spacing:.06em;text-align:center}
+.culture-foot,.journey-caption{text-align:center;color:#e8c99b;font-size:9px;letter-spacing:.16em;margin:24px 0 0}
+.culture-foot span,.journey-caption span{color:var(--gold);padding:0 8px}
+@keyframes cultureRoll{to{transform:translateX(-50%)}}
+@keyframes filmImage{from{transform:scale(1)}to{transform:scale(1.09)}}
+@keyframes noteFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.journey-slide{background:radial-gradient(ellipse at 50% 70%,#652017 0,#210907 76%)}
+.journey-map{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.5vw,20px);margin-top:clamp(24px,4vh,42px);isolation:isolate}
+.journey-route{position:absolute;z-index:-1;left:0;right:0;top:45px;width:100%;height:190px;overflow:visible;opacity:.7}
+.route-glow{stroke-dasharray:12 22;animation:routeTravel 9s linear infinite;filter:drop-shadow(0 0 7px #ffb94f)}
+.journey-stop{position:relative;min-width:0;padding:0 14px 18px;border-left:1px solid #ffd06b45;background:linear-gradient(180deg,#ffcb6812,transparent 80%);border-radius:0 0 18px 18px}
+.stop-art{position:relative;display:grid;place-items:center;width:clamp(84px,9vw,118px);aspect-ratio:1;margin:0 auto 18px;border-radius:50%;background:radial-gradient(circle,#ffdf8c33,#ff9a3020 58%,transparent 70%);border:1px solid #ffd06b80;box-shadow:0 0 0 8px #ffc65b0b,0 0 35px #ff9b3030;animation:artPulse 4s ease-in-out infinite}
+.stop-art>span{font-size:clamp(38px,4.5vw,58px);filter:drop-shadow(0 5px 12px #ff9a3b66)}
+.stop-number{display:block;text-align:center;font-size:9px;margin-bottom:9px}
+.journey-stop h3{text-align:center;color:#ffe0a2;font-size:clamp(17px,1.7vw,22px);font-style:italic}
+.journey-stop p{text-align:center;font-size:clamp(11px,1vw,13px);line-height:1.75;color:#f1d5b7}
+.spark{position:absolute;color:#ffe5a3;font-size:23px;font-style:normal;animation:sparkSpin 4s linear infinite}
+.spark-a{right:4px;top:3px}.spark-b{left:0;bottom:6px;animation-delay:-1s}
+.sun-art{background:radial-gradient(circle,#fff4b5 0,#ffcf64 35%,#f06a2c 68%,transparent 72%);box-shadow:0 0 35px #ffb63f88}
+.sun-art>span{color:#9b2b15;font-size:55px}
+.orbit-ring{position:absolute;inset:-10px;border:1px dashed #ffd77b99;border-radius:50%;animation:orbit 13s linear infinite}
+.bog-art{background:radial-gradient(ellipse,#e85d2d44,transparent 70%);border-color:#ef754a}
+.bog-art>span{font-size:58px;color:#ff9a5e}
+.heat-wave{position:absolute;bottom:8px;color:#ffb16c;font-size:30px;animation:heat 1.7s ease-in-out infinite}
+.journey-caption{margin-top:12px}
+@keyframes routeTravel{to{stroke-dashoffset:-136}}
+@keyframes artPulse{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-8px) scale(1.045)}}
+@keyframes sparkSpin{to{transform:rotate(360deg) scale(.8)}}
+@keyframes heat{0%,100%{transform:translateY(0);opacity:.45}50%{transform:translateY(-9px);opacity:1}}
+@media(max-width:850px){.culture-stage{grid-template-columns:1fr;gap:10px}.reel-note{min-height:0;padding:12px 16px}.note-right{text-align:left}.culture-film{grid-row:2}.journey-map{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:24px}.journey-route{display:none}.journey-stop{padding:0 10px 12px}}
+@media(max-width:600px){.culture-frame{width:72vw;height:48vw}.culture-track{animation-duration:20s}.reel-note h3{margin:8px 0}.reel-note p{margin-bottom:0}.culture-foot{line-height:2.2}.journey-map{gap:16px 8px}.journey-stop{padding:0 8px 10px}.stop-art{width:78px;margin-bottom:12px}.journey-stop h3{font-size:16px}.journey-stop p{font-size:11px}}
+
 @media(max-width:850px){.cover .slide-inner{padding-right:20%}.cover-art{right:-10%;width:58vw;opacity:.55}.timeline{grid-template-columns:repeat(2,1fr)}.grid3{grid-template-columns:1fr 1fr}.grid2{gap:14px}.final-sun{right:-8%;top:18%;width:44vw}}
 @media(max-width:600px){.slide{padding:30px 22px 100px;align-items:start;overflow-y:auto}.slide-inner{margin:auto}.cover{align-items:center}.cover .slide-inner{padding:0 0 25%;}.cover-art{width:76vw;right:-25%;top:54%;opacity:.38}.cover h1{font-size:clamp(45px,13vw,70px)}.sun-launch{bottom:10%;font-size:12px;padding:13px 21px}.tap-note{bottom:5%;font-size:8px}.grid2,.grid3{grid-template-columns:1fr}.timeline{grid-template-columns:1fr 1fr;gap:9px}.step{padding:15px 12px}.step p{font-size:11px}.step h3{font-size:16px}.step b{font-size:28px}.compare th,.compare td{padding:9px 8px;font-size:10px}.deck-ui{padding:10px 12px 15px}.ui-label{display:none}.ui-btn{width:36px;height:36px}.film-window{margin-top:12px;padding:16px 0}.film-frame{width:76vw;height:48vw}.film-track{animation-duration:24s}.final-sun{width:60vw;right:-22%;top:12%;opacity:.35}h2{font-size:38px}.eyebrow{font-size:9px}.panel{padding:19px}.slide:not(.cover){padding-top:35px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
@@ -65,27 +114,41 @@ h1,h2,h3,p{margin-top:0}h1,h2{font-family:'Playfair Display',serif;letter-spacin
    </div>
   </section>
 
-  <section class="slide" data-title="Tác phẩm và văn hóa Ê-đê">
-   <div class="slide-inner">
-    <div class="eyebrow reveal">02 / TÁC PHẨM & NGUỒN GỐC</div><h2 class="reveal d1">Một câu chuyện được <em>truyền qua bao thế hệ</em></h2>
-    <div class="grid2">
-     <article class="panel reveal d2"><span class="icon">🌿</span><h3>Chủ thể sáng tác</h3><p>Tập thể nhân dân lao động Ê-đê. Tác phẩm được lưu truyền bằng hình thức truyền miệng, có thể tồn tại ở nhiều dị bản.</p><span class="tag">Sử thi anh hùng</span><span class="tag">Truyền miệng</span></article>
-     <article class="panel reveal d3"><span class="icon">🎶</span><h3>Klei khan — hát kể khan</h3><p>Kết hợp nhuần nhuyễn giữa tự sự và diễn xướng. Không gian kể chuyện gắn với nhà dài, bếp lửa, lễ hội và sinh hoạt buôn làng.</p><span class="tag">Không gian cộng đồng</span><span class="tag">Lưu truyền ký ức</span></article>
+  <section class="slide culture-slide" data-title="Tác phẩm và văn hóa Ê-đê">
+   <div class="slide-inner culture-inner">
+    <div class="eyebrow reveal">02 / TÁC PHẨM & NGUỒN GỐC</div>
+    <h2 class="reveal d1">Ký ức Ê-đê <em>chuyển động qua lời kể</em></h2>
+    <div class="culture-stage">
+     <aside class="reel-note note-left reveal d2"><span class="note-kicker">01 · NGUỒN GỐC</span><h3>Chủ thể sáng tác</h3><p>Tập thể nhân dân lao động Ê-đê — những người gìn giữ và trao truyền câu chuyện qua nhiều thế hệ.</p></aside>
+     <div class="culture-film reveal d3" aria-label="Cuộn phim hình ảnh văn hóa Ê-đê">
+      <div class="film-sprockets" aria-hidden="true"></div>
+      <div class="culture-track">
+       <figure class="culture-frame"><img src="./assets/ede-community-dance.jpg" alt="Cộng đồng Ê-đê sinh hoạt trong vòng tròn"><figcaption>Không gian sinh hoạt cộng đồng</figcaption></figure>
+       <figure class="culture-frame"><img src="./assets/ede-gong-sunset.jpg" alt="Người Ê-đê trong không gian văn hóa Tây Nguyên lúc hoàng hôn"><figcaption>Âm vang đại ngàn</figcaption></figure>
+       <figure class="culture-frame"><img src="./assets/ede-community-dance.jpg" alt="Cộng đồng Ê-đê sinh hoạt trong vòng tròn"><figcaption>Ký ức được tiếp nối</figcaption></figure>
+       <figure class="culture-frame"><img src="./assets/ede-gong-sunset.jpg" alt="Người Ê-đê trong không gian văn hóa Tây Nguyên lúc hoàng hôn"><figcaption>Nhịp sống Tây Nguyên</figcaption></figure>
+      </div>
+      <div class="film-sprockets bottom" aria-hidden="true"></div>
+     </div>
+     <aside class="reel-note note-right reveal d4"><span class="note-kicker">02 · DIỄN XƯỚNG</span><h3>Klei khan — hát kể khan</h3><p>Lời kể hòa cùng diễn xướng, gắn với nhà dài, bếp lửa, lễ hội và sinh hoạt buôn làng.</p></aside>
     </div>
-    <div class="quote reveal d4">Khi lời kể vang lên, ký ức của một cộng đồng cũng được tiếp nối.</div>
+    <p class="culture-foot reveal d5">TRUYỀN MIỆNG QUA NHIỀU THẾ HỆ <span>✦</span> GẮN KẾT CỘNG ĐỒNG <span>✦</span> LƯU GIỮ BẢN SẮC</p>
    </div>
   </section>
 
-  <section class="slide" data-title="Cốt truyện">
+  <section class="slide journey-slide" data-title="Cốt truyện">
    <div class="slide-inner">
-    <div class="eyebrow reveal">03 / DIỄN BIẾN CÂU CHUYỆN</div><h2 class="reveal d1">Hành trình của Đăm Săn</h2>
-    <p class="lead reveal d2">Bốn chặng đường — từ quyết tâm lên đường đến bi kịch ở Rừng Đen.</p>
-    <div class="timeline">
-     <article class="step reveal d2"><b>01</b><h3>Khởi hành</h3><p>Đăm Săn quyết tâm đến nhà Nữ thần Mặt Trời dù được khuyên can.</p></article>
-     <article class="step reveal d3"><b>02</b><h3>Thử thách</h3><p>Đăm Par Kvây từ chối đi cùng vì lo ngại hiểm nguy; Đăm Săn tiếp tục một mình.</p></article>
-     <article class="step reveal d4"><b>03</b><h3>Cao trào</h3><p>Chàng thỉnh cầu Nữ thần Mặt Trời về làm vợ nhưng bị từ chối.</p></article>
-     <article class="step reveal d5"><b>04</b><h3>Bi kịch</h3><p>Không nghe lời cảnh báo, chàng chìm vào vùng bùn lầy nóng bỏng ở Rừng Đen.</p></article>
+    <div class="eyebrow reveal">03 / DIỄN BIẾN CÂU CHUYỆN</div>
+    <h2 class="reveal d1">Hành trình của <em>Đăm Săn</em></h2>
+    <p class="lead reveal d2">Bốn chặng đường — mỗi bước tiến gần hơn đến ánh sáng, cũng là một lần đối diện với giới hạn của chính mình.</p>
+    <div class="journey-map">
+     <svg class="journey-route" viewBox="0 0 1000 230" preserveAspectRatio="none" aria-hidden="true"><path d="M45 165 C155 15 235 15 310 115 S470 215 545 100 S710 5 790 100 S915 200 965 42" fill="none" stroke="#ffcf72" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 13"/><path d="M45 165 C155 15 235 15 310 115 S470 215 545 100 S710 5 790 100 S915 200 965 42" fill="none" stroke="#f26b32" stroke-width="1.5" stroke-linecap="round" class="route-glow"/></svg>
+     <article class="journey-stop stop-one reveal d2"><div class="stop-art"><span>🏞️</span><i class="spark spark-a">✦</i></div><div class="stop-number">01 / KHỞI HÀNH</div><h3>Rời buôn làng</h3><p>Đăm Săn quyết tâm đến nhà Nữ thần Mặt Trời dù được khuyên can.</p></article>
+     <article class="journey-stop stop-two reveal d3"><div class="stop-art"><span>🐎</span><i class="spark spark-b">✧</i></div><div class="stop-number">02 / THỬ THÁCH</div><h3>Đơn độc tiến bước</h3><p>Đăm Par Kvây từ chối đi cùng vì lo ngại hiểm nguy; Đăm Săn tiếp tục một mình.</p></article>
+     <article class="journey-stop stop-three reveal d4"><div class="stop-art sun-art"><span>☀</span><i class="orbit-ring"></i></div><div class="stop-number">03 / CAO TRÀO</div><h3>Đối diện nữ thần</h3><p>Chàng thỉnh cầu Nữ thần Mặt Trời về làm vợ nhưng bị từ chối.</p></article>
+     <article class="journey-stop stop-four reveal d5"><div class="stop-art bog-art"><span>〰</span><i class="heat-wave">〰</i></div><div class="stop-number">04 / BI KỊCH</div><h3>Rừng Đen</h3><p>Không nghe lời cảnh báo, chàng chìm vào vùng bùn lầy nóng bỏng.</p></article>
     </div>
+    <div class="journey-caption reveal d5"><span>✦</span> TỪ KHÁT VỌNG CHINH PHỤC ĐẾN BI KỊCH CỦA SỰ CỐ CHẤP <span>✦</span></div>
    </div>
   </section>
 
