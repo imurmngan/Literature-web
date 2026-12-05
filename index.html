@@ -138,6 +138,24 @@ h1,h2,h3,p{margin-top:0}h1,h2{font-family:'Playfair Display',serif;letter-spacin
 
 .epic-card.card-awake{border-color:#ffe39b;box-shadow:0 0 0 2px #ffd06b22,0 18px 55px #ffb43c35;transform:translateY(-8px) scale(1.015)}
 .tragedy-side:focus{outline:2px solid #f47a50;outline-offset:4px}
+
+/* Slide 03: restore a clean horizontal image reel */
+.culture-stage{grid-template-columns:minmax(190px,.78fr) minmax(360px,1.65fr) minmax(190px,.78fr);gap:clamp(14px,2vw,26px);align-items:center}
+.culture-film{clip-path:none!important;transform:none!important;border:0!important;border-top:9px solid #bd8737!important;border-bottom:9px solid #bd8737!important;border-radius:3px;background:linear-gradient(180deg,#1b0b07,#32170d,#1b0b07)!important;padding:22px 0!important;filter:none!important;box-shadow:0 18px 42px #08020188,0 0 0 1px #e9c77a55!important}
+.culture-film:before,.culture-film:after{content:none!important}
+.culture-track{gap:12px;padding:0 12px;animation-duration:42s!important}
+.culture-frame{width:clamp(260px,31vw,390px)!important;height:clamp(165px,20vw,230px)!important;border:4px solid #e3bd70!important;border-radius:2px!important;transform:none!important;clip-path:none!important;background:#25130c!important}
+.culture-frame img{object-fit:cover!important;clip-path:none!important;transform:none;animation:filmImage 16s ease-in-out infinite alternate}
+.reel-note{background:linear-gradient(120deg,#ffd06b0b,transparent);min-height:190px}
+.reel-note h3.type-drift{display:block;width:max-content;max-width:100%;font-style:italic!important;white-space:normal;animation:headingDrift 10s ease-in-out 2.5s infinite alternate}
+.reel-note h3.type-drift span{display:inline-block;opacity:0;filter:blur(3px);animation:wordType .42s ease-out forwards}
+.note-left h3.type-drift span:nth-child(1){animation-delay:.25s}.note-left h3.type-drift span:nth-child(2){animation-delay:.62s}.note-left h3.type-drift span:nth-child(3){animation-delay:.99s}.note-left h3.type-drift span:nth-child(4){animation-delay:1.36s}
+.note-right h3.type-drift span:nth-child(1){animation-delay:.55s}.note-right h3.type-drift span:nth-child(2){animation-delay:.92s}.note-right h3.type-drift span:nth-child(3){animation-delay:1.29s}.note-right h3.type-drift span:nth-child(4){animation-delay:1.66s}.note-right h3.type-drift span:nth-child(5){animation-delay:2.03s}.note-right h3.type-drift span:nth-child(6){animation-delay:2.4s}
+@keyframes wordType{from{opacity:0;transform:translateY(7px);filter:blur(3px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
+@keyframes headingDrift{from{transform:translateX(0)}to{transform:translateX(16px)}}
+@media(max-width:850px){.culture-stage{grid-template-columns:1fr;gap:12px}.culture-film{grid-row:2}.note-right{text-align:left}.reel-note{min-height:0;padding:12px 16px}.reel-note h3.type-drift{margin:8px 0}.culture-track{animation-duration:34s!important}.culture-frame{width:72vw!important;height:48vw!important}}
+@media(prefers-reduced-motion:reduce){.reel-note h3.type-drift,.reel-note h3.type-drift span{animation:none!important;opacity:1!important;filter:none!important}}
+
 </style>
 </head>
 <body>
@@ -171,7 +189,7 @@ h1,h2,h3,p{margin-top:0}h1,h2{font-family:'Playfair Display',serif;letter-spacin
     <div class="eyebrow reveal">03 / TÁC PHẨM & NGUỒN GỐC</div>
     <h2 class="reveal d1">Ký ức Ê-đê <em>chuyển động qua lời kể</em></h2>
     <div class="culture-stage">
-     <aside class="reel-note note-left reveal d2"><span class="note-kicker">01 · NGUỒN GỐC</span><h3>Chủ thể sáng tác</h3><p>Tập thể nhân dân lao động Ê-đê — những người gìn giữ và trao truyền câu chuyện qua nhiều thế hệ.</p></aside>
+     <aside class="reel-note note-left reveal d2"><span class="note-kicker">01 · NGUỒN GỐC</span><h3 class="type-drift" aria-label="Chủ thể sáng tác"><span>Chủ</span> <span>thể</span> <span>sáng</span> <span>tác</span></h3><p>Tập thể nhân dân lao động Ê-đê — những người gìn giữ và trao truyền câu chuyện qua nhiều thế hệ.</p></aside>
      <div class="culture-film reveal d3" aria-label="Cuộn phim hình ảnh văn hóa Ê-đê">
       <div class="film-sprockets" aria-hidden="true"></div>
       <div class="culture-track">
@@ -192,7 +210,7 @@ h1,h2,h3,p{margin-top:0}h1,h2{font-family:'Playfair Display',serif;letter-spacin
       </div>
       <div class="film-sprockets bottom" aria-hidden="true"></div>
      </div>
-     <aside class="reel-note note-right reveal d4"><span class="note-kicker">02 · DIỄN XƯỚNG</span><h3>Klei khan — hát kể khan</h3><p>Lời kể hòa cùng diễn xướng, gắn với nhà dài, bếp lửa, lễ hội và sinh hoạt buôn làng.</p></aside>
+     <aside class="reel-note note-right reveal d4"><span class="note-kicker">02 · DIỄN XƯỚNG</span><h3 class="type-drift" aria-label="Klei khan — hát kể khan"><span>Klei</span> <span>khan</span> <span>—</span> <span>hát</span> <span>kể</span> <span>khan</span></h3><p>Lời kể hòa cùng diễn xướng, gắn với nhà dài, bếp lửa, lễ hội và sinh hoạt buôn làng.</p></aside>
     </div>
     <p class="culture-foot reveal d5">TRUYỀN MIỆNG QUA NHIỀU THẾ HỆ <span>✦</span> GẮN KẾT CỘNG ĐỒNG <span>✦</span> LƯU GIỮ BẢN SẮC</p>
    </div>
