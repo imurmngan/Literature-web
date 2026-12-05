@@ -147,14 +147,23 @@ h1,h2,h3,p{margin-top:0}h1,h2{font-family:'Playfair Display',serif;letter-spacin
 .culture-frame{width:clamp(260px,31vw,390px)!important;height:clamp(165px,20vw,230px)!important;border:4px solid #e3bd70!important;border-radius:2px!important;transform:none!important;clip-path:none!important;background:#25130c!important}
 .culture-frame img{object-fit:cover!important;clip-path:none!important;transform:none;animation:filmImage 16s ease-in-out infinite alternate}
 .reel-note{background:linear-gradient(120deg,#ffd06b0b,transparent);min-height:190px}
-.reel-note h3.type-drift{display:block;width:max-content;max-width:100%;font-style:italic!important;white-space:normal;animation:headingDrift 10s ease-in-out 2.5s infinite alternate}
+.reel-note h3.type-drift{display:block;width:max-content;max-width:100%;font-style:italic!important;white-space:normal;animation:headingDrift 16s ease-in-out 2.8s infinite alternate}
 .reel-note h3.type-drift span{display:inline-block;opacity:0;filter:blur(3px);animation:wordType .42s ease-out forwards}
 .note-left h3.type-drift span:nth-child(1){animation-delay:.25s}.note-left h3.type-drift span:nth-child(2){animation-delay:.62s}.note-left h3.type-drift span:nth-child(3){animation-delay:.99s}.note-left h3.type-drift span:nth-child(4){animation-delay:1.36s}
 .note-right h3.type-drift span:nth-child(1){animation-delay:.55s}.note-right h3.type-drift span:nth-child(2){animation-delay:.92s}.note-right h3.type-drift span:nth-child(3){animation-delay:1.29s}.note-right h3.type-drift span:nth-child(4){animation-delay:1.66s}.note-right h3.type-drift span:nth-child(5){animation-delay:2.03s}.note-right h3.type-drift span:nth-child(6){animation-delay:2.4s}
 @keyframes wordType{from{opacity:0;transform:translateY(7px);filter:blur(3px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
-@keyframes headingDrift{from{transform:translateX(0)}to{transform:translateX(16px)}}
+@keyframes headingDrift{from{transform:translateX(0)}to{transform:translateX(24px)}}
 @media(max-width:850px){.culture-stage{grid-template-columns:1fr;gap:12px}.culture-film{grid-row:2}.note-right{text-align:left}.reel-note{min-height:0;padding:12px 16px}.reel-note h3.type-drift{margin:8px 0}.culture-track{animation-duration:34s!important}.culture-frame{width:72vw!important;height:48vw!important}}
 @media(prefers-reduced-motion:reduce){.reel-note h3.type-drift,.reel-note h3.type-drift span{animation:none!important;opacity:1!important;filter:none!important}}
+
+ 
+/* Golden cursor glow — desktop pointer only */
+.cursor-glow{position:fixed;z-index:1000;left:0;top:0;width:112px;height:112px;border-radius:50%;pointer-events:none;opacity:0;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(255,225,145,.24) 0,rgba(255,195,75,.13) 27%,rgba(255,170,45,0) 72%);mix-blend-mode:screen;transition:opacity .22s ease;will-change:left,top}
+.cursor-glow span{position:absolute;left:50%;top:50%;width:6px;height:6px;border-radius:50%;transform:translate(-50%,-50%);background:#ffe6a0;box-shadow:0 0 9px 3px #ffc45a,0 0 22px 8px #ffb83f66}
+.cursor-glow.is-pressed{transform:translate(-50%,-50%) scale(.72)}
+@media(hover:none),(pointer:coarse){.cursor-glow{display:none}}
+@media(prefers-reduced-motion:reduce){.cursor-glow{transition:none}}
+.youtube-audio-frame{position:fixed;left:-240px;top:0;width:200px;height:200px;border:0;opacity:.001;pointer-events:none}
 
 </style>
 </head>
@@ -259,9 +268,9 @@ h1,h2,h3,p{margin-top:0}h1,h2{font-family:'Playfair Display',serif;letter-spacin
   <section class="slide ede-culture" data-title="Văn hóa Ê-đê">
  <div class="slide-inner"><div class="eyebrow reveal">08 / PHONG TỤC & TÍN NGƯỠNG</div><h2 class="reveal d1">Dấu ấn văn hóa <em>Ê-đê</em></h2>
  <div class="culture-gallery">
-  <article class="culture-tile reveal d2"><div class="culture-photo"><img src="./l%E1%BB%85%20h%E1%BB%99i%20c%E1%BB%93ng%20chi%C3%AAng.jpg" alt="Lễ hội cồng chiêng Tây Nguyên"></div><h3>Vạn vật hữu linh</h3><p>Thiên nhiên mang sức mạnh linh thiêng; mặt trời là biểu tượng của quyền năng.</p></article>
-  <article class="culture-tile reveal d3"><div class="culture-photo"><img src="./tour-cong-chieng-da-lat-2-1.jpg" alt="Sinh hoạt văn hóa cồng chiêng"></div><h3>Tiếp đón khách quý</h3><p>Lòng hiếu khách thể hiện qua nghi lễ, ché rượu cần và sự gắn kết cộng đồng.</p></article>
-  <article class="culture-tile reveal d4"><div class="culture-photo"><img src="./c%E1%BA%A5m%20%C4%91%E1%BB%A5ng%20v%C3%A0o.jfif" alt="Không gian sinh hoạt cộng đồng do người dùng cung cấp"></div><h3>Không gian cộng đồng</h3><p>Nhà dài, bếp lửa và buổi kể khan lưu giữ ký ức qua nhiều thế hệ.</p></article>
+  <article class="culture-tile reveal d2"><div class="culture-photo"><img src="./file%20l%E1%BB%ABa%20%C4%91%E1%BA%A3o%20%C4%91%E1%BB%ABng%20%C4%91%E1%BB%99ng%20v%C3%A0o.jfif" alt="Nghi lễ cồng chiêng trong ánh hoàng hôn"></div><h3>Vạn vật hữu linh</h3><p>Thiên nhiên mang sức mạnh linh thiêng; mặt trời là biểu tượng của quyền năng.</p></article>
+  <article class="culture-tile reveal d3"><div class="culture-photo"><img src="./c%E1%BA%A5m%20%C4%91%E1%BB%A5ng%20v%C3%A0o.jfif" alt="Nghi lễ cồng chiêng và sinh hoạt đón tiếp"></div><h3>Tiếp đón khách quý</h3><p>Lòng hiếu khách thể hiện qua nghi lễ, ché rượu cần và sự gắn kết cộng đồng.</p></article>
+  <article class="culture-tile reveal d4"><div class="culture-photo"><img src="./c%E1%BA%A5m%20%C4%91%E1%BB%99ng%20v%C3%A0o.jfif" alt="Cộng đồng Ê-đê quây quần trước nhà dài"></div><h3>Không gian cộng đồng</h3><p>Nhà dài, bếp lửa và buổi kể khan lưu giữ ký ức qua nhiều thế hệ.</p></article>
  </div><div class="quote culture-quote reveal d5">Sử thi không chỉ kể một hành trình — sử thi còn lưu giữ cách một cộng đồng nhìn thế giới.</div></div></section>
 
   <section class="slide comparison-slide" data-title="So sánh">
@@ -296,6 +305,8 @@ h1,h2,h3,p{margin-top:0}h1,h2{font-family:'Playfair Display',serif;letter-spacin
  <div class="rule reveal d3"></div><p class="closing-line word-finale reveal d4"><span>Khát vọng</span> <span>có thể</span> <span>đưa ta</span> <span>đi thật xa;</span><br><span>sự tỉnh táo</span> <span>giúp ta hiểu</span> <span>đâu là nơi</span> <span>cần dừng lại.</span></p>
  <div class="thank-you reveal d5">CẢM ƠN THẦY CÔ VÀ CÁC BẠN ĐÃ LẮNG NGHE</div></div></section>
  </div>
+ <iframe id="musicPlayer" class="youtube-audio-frame" title="Nhạc nền trình chiếu" width="200" height="200" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" tabindex="-1"></iframe>
+ <div class="cursor-glow" id="cursorGlow" aria-hidden="true"><span></span></div>
  <div class="deck-ui" id="deckUI">
   <div class="ui-left"><span class="ui-label">ĐĂM SĂN · HÀNH TRÌNH SỬ THI</span><button class="ui-btn" id="prev" aria-label="Slide trước">‹</button><button class="ui-btn" id="next" aria-label="Slide tiếp">›</button></div>
   <div class="ui-right"><span class="counter" id="counter">01 / 12</span><button class="ui-btn sound-toggle" id="soundToggle" aria-pressed="true">♫ ÂM THANH: BẬT</button><button class="ui-btn" id="fullscreen" aria-label="Toàn màn hình">⛶</button><button class="ui-btn" id="restart" aria-label="Về trang đầu">↺</button></div>
@@ -325,7 +336,7 @@ h1,h2,h3,p{margin-top:0}h1,h2{font-family:'Playfair Display',serif;letter-spacin
   if(index===0&&!started)deck.classList.remove('started');
   if(old!==index)window.dispatchEvent(new CustomEvent('slidechange',{detail:{index}}));
  }
- function begin(){started=true;deck.classList.add('started');show(1);}
+ function begin(){started=true;deck.classList.add('started');startMusic();show(1);}
  document.getElementById('launch').addEventListener('click',begin);
  const sunGraphic=document.getElementById('sunGraphic');
  sunGraphic.addEventListener('click',begin);
@@ -348,39 +359,52 @@ h1,h2,h3,p{margin-top:0}h1,h2{font-family:'Playfair Display',serif;letter-spacin
  deck.addEventListener('touchend',e=>{const dx=e.changedTouches[0].screenX-touchX;if(Math.abs(dx)>65){if(dx<0){if(index===0&&!started)begin();else show(index+1)}else show(index-1)}},{passive:true});
 
  const soundToggle=document.getElementById('soundToggle');
- let soundOn=true,audioCtx=null,ambientGain=null,ambientSource=null;
- function audioReady(){
-  if(!soundOn)return null;
-  const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;
-  if(!audioCtx){audioCtx=new AC();const n=audioCtx.createBuffer(1,audioCtx.sampleRate*2,audioCtx.sampleRate);const d=n.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*.22;ambientSource=audioCtx.createBufferSource();ambientSource.buffer=n;ambientSource.loop=true;const filter=audioCtx.createBiquadFilter();filter.type='lowpass';filter.frequency.value=520;ambientGain=audioCtx.createGain();ambientGain.gain.value=.018;ambientSource.connect(filter).connect(ambientGain).connect(audioCtx.destination);ambientSource.start();}
-  if(audioCtx.state==='suspended')audioCtx.resume();return audioCtx;
+ const musicPlayer=document.getElementById('musicPlayer');
+ let soundOn=true,musicStarted=false;
+ const musicUrl='https://www.youtube.com/embed/UZhr1PZ1fDI?autoplay=1&controls=0&loop=1&playlist=UZhr1PZ1fDI&enablejsapi=1&playsinline=1&rel=0';
+ function startMusic(){
+  if(!soundOn||!musicPlayer)return;
+  if(!musicStarted){musicPlayer.src=musicUrl;musicStarted=true;}
+  else musicPlayer.contentWindow?.postMessage(JSON.stringify({event:'command',func:'playVideo',args:[]}), '*');
  }
- function tone(freq,duration,type='sine',volume=.06,when=0,slide=0){
-  const ac=audioReady();if(!ac)return;const t=ac.currentTime+when,o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(freq,t);if(slide)o.frequency.exponentialRampToValueAtTime(Math.max(25,freq+slide),t+duration);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(volume,t+.025);g.gain.exponentialRampToValueAtTime(.0001,t+duration);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+duration+.03);
+ function pauseMusic(){
+  if(musicStarted&&musicPlayer?.contentWindow)musicPlayer.contentWindow.postMessage(JSON.stringify({event:'command',func:'pauseVideo',args:[]}), '*');
  }
- function drum(){tone(82,.52,'sine',.16,0,-34);tone(48,.34,'triangle',.07,.02,-12)}
- function gong(){tone(196,1.2,'sine',.07,0,-28);tone(293,.9,'sine',.035,.04,-22)}
- function shimmer(){tone(880,.55,'sine',.035,0,220);tone(1320,.7,'triangle',.025,.08,-160)}
- function wind(){tone(180,.8,'sawtooth',.018,0,-90)}
- function fire(){tone(110,.16,'triangle',.018,0,50);tone(155,.13,'sine',.012,.12,-45)}
- soundToggle.addEventListener('click',()=>{soundOn=!soundOn;soundToggle.textContent=soundOn?'♫ ÂM THANH: BẬT':'♫ ÂM THANH: TẮT';soundToggle.setAttribute('aria-pressed',String(soundOn));if(audioCtx&&ambientGain)ambientGain.gain.setTargetAtTime(soundOn ? .018 : 0,audioCtx.currentTime,.15);if(soundOn)audioReady()});
- document.getElementById('launch').addEventListener('click',()=>{audioReady();drum();gong()});
- function slideSound(i){if(!soundOn)return;audioReady();if(i===1||i===3)drum();else if(i===2||i===6||i===7)gong();else if(i===5)shimmer();else if(i===4)wind();else if(i===9){tone(330,.32,'sine',.04);tone(392,.32,'sine',.04,.22);tone(494,.48,'sine',.05,.44)}else if(i===11){tone(392,.9,'sine',.045);tone(494,1,'sine',.04,.16);tone(587,1.4,'sine',.035,.34)}else fire()}
- window.addEventListener('slidechange',e=>slideSound(e.detail.index));
- document.querySelectorAll('.epic-card').forEach(card=>{const act=()=>{card.classList.toggle('card-awake');if(soundOn){audioReady();drum()}};card.addEventListener('click',act);card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();act()}})});
- document.querySelectorAll('.story-tab').forEach(tab=>tab.addEventListener('click',()=>{document.querySelectorAll('.story-tab').forEach(x=>{x.classList.toggle('active',x===tab);x.setAttribute('aria-selected',String(x===tab))});document.querySelectorAll('.story-panel').forEach(p=>p.classList.toggle('active',p.dataset.story===tab.dataset.tab));if(soundOn){audioReady();gong()}}));
+ soundToggle.addEventListener('click',()=>{
+  soundOn=!soundOn;
+  soundToggle.textContent=soundOn?'♫ ÂM THANH: BẬT':'♫ ÂM THANH: TẮT';
+  soundToggle.setAttribute('aria-pressed',String(soundOn));
+  if(soundOn)startMusic();else pauseMusic();
+ });
+ document.querySelectorAll('.epic-card').forEach(card=>{
+  const act=()=>card.classList.toggle('card-awake');
+  card.addEventListener('click',act);
+  card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();act()}});
+ });
+ document.querySelectorAll('.story-tab').forEach(tab=>tab.addEventListener('click',()=>{
+  document.querySelectorAll('.story-tab').forEach(x=>{x.classList.toggle('active',x===tab);x.setAttribute('aria-selected',String(x===tab))});
+  document.querySelectorAll('.story-panel').forEach(p=>p.classList.toggle('active',p.dataset.story===tab.dataset.tab));
+ }));
  let compareIndex=0;const compareRows=[...document.querySelectorAll('.compare-row')];const compareNext=document.getElementById('compareNext');
- function revealCompare(){if(!compareNext)return;compareRows.forEach((r,i)=>r.classList.toggle('shown',i<compareIndex));compareNext.textContent=compareIndex>=compareRows.length?'Đã xem hết các điểm so sánh':'Mở hàng tiếp theo →';compareNext.disabled=compareIndex>=compareRows.length}
- if(compareNext){compareNext.addEventListener('click',()=>{compareIndex=Math.min(compareRows.length,compareIndex+1);revealCompare();if(soundOn){audioReady();tone(245,.18,'triangle',.06)}});revealCompare()}
+ function revealCompare(){
+  if(!compareNext)return;
+  compareRows.forEach((r,i)=>r.classList.toggle('shown',i<compareIndex));
+  compareNext.textContent=compareIndex>=compareRows.length?'Đã xem hết các điểm so sánh':'Mở hàng tiếp theo →';
+  compareNext.disabled=compareIndex>=compareRows.length;
+ }
+ if(compareNext){compareNext.addEventListener('click',()=>{compareIndex=Math.min(compareRows.length,compareIndex+1);revealCompare()});revealCompare()}
 
-
- const tragedyPanel=document.querySelector('.tragedy-side');
- if(tragedyPanel){tragedyPanel.addEventListener('mouseenter',()=>{if(soundOn){audioReady();wind()}});tragedyPanel.addEventListener('click',()=>{if(soundOn){audioReady();wind()}})}
- const refusalPoint=document.querySelector('.sun-point.refusal');
- if(refusalPoint){refusalPoint.addEventListener('mouseenter',()=>{if(soundOn){audioReady();shimmer()}});refusalPoint.addEventListener('click',()=>{if(soundOn){audioReady();shimmer()}})}
- const modelScene=document.querySelector('.model-scene');
- if(modelScene){modelScene.addEventListener('mouseenter',()=>{if(soundOn){audioReady();shimmer()}})}
-
+ const cursorGlow=document.getElementById('cursorGlow');
+ if(cursorGlow&&window.matchMedia('(hover:hover) and (pointer:fine)').matches){
+  document.addEventListener('pointermove',e=>{
+   cursorGlow.style.left=e.clientX+'px';
+   cursorGlow.style.top=e.clientY+'px';
+   cursorGlow.style.opacity='1';
+  },{passive:true});
+  document.addEventListener('pointerdown',()=>cursorGlow.classList.add('is-pressed'));
+  document.addEventListener('pointerup',()=>cursorGlow.classList.remove('is-pressed'));
+  window.addEventListener('blur',()=>cursorGlow.style.opacity='0');
+ }
  show(0);
 })();
 </script>
