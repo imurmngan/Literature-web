@@ -135,6 +135,9 @@ h1,h2,h3,p{margin-top:0}h1,h2{font-family:'Playfair Display',serif;letter-spacin
 @media(max-width:850px){.duality,.sun-goddess-layout,.creative-layout{grid-template-columns:1fr}.solar-visual{min-height:260px}.solar-sphere{width:230px}.culture-gallery{gap:10px}.culture-tile{padding:9px}.creative-layout{gap:10px}.model-scene{min-height:260px}.final-horizon{opacity:.42;width:70%}}
 @media(max-width:600px){.epic-cards{grid-template-columns:1fr}.epic-art{width:60px;height:60px;margin-bottom:7px}.epic-card{padding:14px}.duality-side{min-height:270px;padding:17px}.warrior-art{width:42%;opacity:.45}.story-tabs{gap:5px}.story-tab{font-size:10px;padding:11px 5px}.story-stage{min-height:300px;padding:22px 18px 50px}.story-panel p{font-size:13px}.culture-gallery{grid-template-columns:1fr}.culture-tile{display:grid;grid-template-columns:38% 1fr;column-gap:12px;align-items:center}.culture-photo{grid-row:span 2;height:100px}.culture-tile h3{font-size:16px;margin:6px 0}.culture-tile p{font-size:11px}.compare-emblem{font-size:23px}.compact-compare th,.compact-compare td{padding:8px 6px;font-size:10px}.compare-next{margin:9px auto}.creative-layout{grid-template-columns:1fr}.model-scene{min-height:220px}.book-base{height:160px}.finale-copy{padding-bottom:30px}.final-sun-texture{width:55vw;right:-8%;top:13%}.thank-you{font-size:9px;line-height:1.6}}
 
+
+.epic-card.card-awake{border-color:#ffe39b;box-shadow:0 0 0 2px #ffd06b22,0 18px 55px #ffb43c35;transform:translateY(-8px) scale(1.015)}
+.tragedy-side:focus{outline:2px solid #f47a50;outline-offset:4px}
 </style>
 </head>
 <body>
@@ -351,6 +354,14 @@ h1,h2,h3,p{margin-top:0}h1,h2{font-family:'Playfair Display',serif;letter-spacin
  let compareIndex=0;const compareRows=[...document.querySelectorAll('.compare-row')];const compareNext=document.getElementById('compareNext');
  function revealCompare(){if(!compareNext)return;compareRows.forEach((r,i)=>r.classList.toggle('shown',i<compareIndex));compareNext.textContent=compareIndex>=compareRows.length?'Đã xem hết các điểm so sánh':'Mở hàng tiếp theo →';compareNext.disabled=compareIndex>=compareRows.length}
  if(compareNext){compareNext.addEventListener('click',()=>{compareIndex=Math.min(compareRows.length,compareIndex+1);revealCompare();if(soundOn){audioReady();tone(245,.18,'triangle',.06)}});revealCompare()}
+
+
+ const tragedyPanel=document.querySelector('.tragedy-side');
+ if(tragedyPanel){tragedyPanel.addEventListener('mouseenter',()=>{if(soundOn){audioReady();wind()}});tragedyPanel.addEventListener('click',()=>{if(soundOn){audioReady();wind()}})}
+ const refusalPoint=document.querySelector('.sun-point.refusal');
+ if(refusalPoint){refusalPoint.addEventListener('mouseenter',()=>{if(soundOn){audioReady();shimmer()}});refusalPoint.addEventListener('click',()=>{if(soundOn){audioReady();shimmer()}})}
+ const modelScene=document.querySelector('.model-scene');
+ if(modelScene){modelScene.addEventListener('mouseenter',()=>{if(soundOn){audioReady();shimmer()}})}
 
  show(0);
 })();
